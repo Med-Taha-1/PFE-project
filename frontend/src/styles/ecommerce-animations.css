@@ -1,0 +1,395 @@
+/* ═══════════════════════════════════════════════════════════════════
+   MEDICAL E-COMMERCE ANIMATIONS & MODERN DESIGN SYSTEM
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────────────
+   FLOATING MEDICAMENT ANIMATIONS
+   ───────────────────────────────────────────────────────────────── */
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotateZ(0deg); }
+  50% { transform: translateY(-20px) rotateZ(5deg); }
+}
+
+@keyframes floatMedium {
+  0%, 100% { transform: translateY(0px) rotateZ(0deg); }
+  50% { transform: translateY(-15px) rotateZ(-3deg); }
+}
+
+@keyframes floatFast {
+  0%, 100% { transform: translateY(0px) rotateZ(0deg); }
+  50% { transform: translateY(-25px) rotateZ(8deg); }
+}
+
+.animate-float-slow { animation: floatSlow 6s ease-in-out infinite; }
+.animate-float-medium { animation: floatMedium 5s ease-in-out infinite; }
+.animate-float-fast { animation: floatFast 4s ease-in-out infinite; }
+
+/* ─────────────────────────────────────────────────────────────────
+   CARD ANIMATIONS
+   ───────────────────────────────────────────────────────────────── */
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cardHover {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.02); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+.animate-card-entrance {
+  animation: cardEntrance 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.card-product {
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: cardEntrance 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+.card-product:hover {
+  animation: cardHover 0.6s ease-in-out forwards;
+  box-shadow: 0 20px 40px rgba(26, 111, 163, 0.15) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   SCROLL ANIMATIONS
+   ───────────────────────────────────────────────────────────────── */
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.8s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.8s ease-out forwards;
+}
+
+.animate-slide-in-up {
+  animation: slideInUp 0.8s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   BUTTON ANIMATIONS
+   ───────────────────────────────────────────────────────────────── */
+
+@keyframes buttonPulse {
+  0% { box-shadow: 0 0 0 0 rgba(26, 111, 163, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(26, 111, 163, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(26, 111, 163, 0); }
+}
+
+@keyframes buttonHover {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.btn-modern {
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-modern:hover {
+  animation: buttonHover 0.4s ease-out;
+  box-shadow: 0 10px 30px rgba(26, 111, 163, 0.3);
+}
+
+.btn-modern:active {
+  transform: scale(0.98);
+}
+
+.btn-pulse {
+  animation: buttonPulse 2s infinite;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   GRADIENT ANIMATIONS
+   ───────────────────────────────────────────────────────────────── */
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.gradient-animated {
+  background-size: 200% 200%;
+  animation: gradientShift 8s ease infinite;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   STAGGER ANIMATIONS
+   ───────────────────────────────────────────────────────────────── */
+
+.stagger-item {
+  animation: slideInUp 0.6s ease-out backwards;
+}
+
+.stagger-item:nth-child(1) { animation-delay: 0.1s; }
+.stagger-item:nth-child(2) { animation-delay: 0.2s; }
+.stagger-item:nth-child(3) { animation-delay: 0.3s; }
+.stagger-item:nth-child(4) { animation-delay: 0.4s; }
+.stagger-item:nth-child(5) { animation-delay: 0.5s; }
+.stagger-item:nth-child(6) { animation-delay: 0.6s; }
+.stagger-item:nth-child(n+7) { animation-delay: 0.7s; }
+
+/* ─────────────────────────────────────────────────────────────────
+   SKELETON LOADING
+   ───────────────────────────────────────────────────────────────── */
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 0%,
+    #e0e0e0 50%,
+    #f0f0f0 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   PRODUCT IMAGE ANIMATIONS
+   ───────────────────────────────────────────────────────────────── */
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes imagePan {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.product-image {
+  animation: zoomIn 0.6s ease-out;
+  transition: transform 0.4s ease;
+}
+
+.product-image:hover {
+  animation: imagePan 2s ease-in-out infinite;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   BADGE ANIMATIONS
+   ───────────────────────────────────────────────────────────────── */
+
+@keyframes badgeBounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.badge-animated {
+  animation: badgeBounce 0.6s ease-in-out;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   FLOATING BACKGROUND ELEMENTS
+   ───────────────────────────────────────────────────────────────── */
+
+@keyframes driftLeft {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  25% { transform: translateX(-20px) translateY(-10px); }
+  50% { transform: translateX(-40px) translateY(0); }
+  75% { transform: translateX(-20px) translateY(10px); }
+}
+
+@keyframes driftRight {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  25% { transform: translateX(20px) translateY(10px); }
+  50% { transform: translateX(40px) translateY(0); }
+  75% { transform: translateX(20px) translateY(-10px); }
+}
+
+/*
+ * These decorative floating blobs use `blur-3xl` (~64px radius) which the
+ * browser would otherwise re-rasterize on every scroll frame, causing visible
+ * scroll-jank on the pharmacy / parashop / cart pages. Promote them to their
+ * own GPU compositing layer so scrolling just translates a cached bitmap.
+ * `pointer-events: none` keeps them from intercepting clicks under hover
+ * effects, and `contain: layout paint` limits invalidation to their box.
+ */
+.drift-left,
+.drift-right {
+  pointer-events: none;
+  will-change: transform;
+  transform: translateZ(0);
+  contain: layout paint;
+  backface-visibility: hidden;
+}
+
+.drift-left { animation: driftLeft 15s ease-in-out infinite; }
+.drift-right { animation: driftRight 15s ease-in-out infinite; }
+
+/* ─────────────────────────────────────────────────────────────────
+   MEDICAL THEME COLORS & GRADIENTS
+   ───────────────────────────────────────────────────────────────── */
+
+.gradient-primary {
+  background: linear-gradient(135deg, #1a6fa3 0%, #0e9e8e 100%);
+}
+
+.gradient-light {
+  background: linear-gradient(135deg, #e8f4f8 0%, #f0faf8 100%);
+}
+
+.gradient-card-hover {
+  background: linear-gradient(135deg, rgba(26, 111, 163, 0.05) 0%, rgba(14, 158, 142, 0.05) 100%);
+}
+
+.medical-bg {
+  background: linear-gradient(135deg, #f5f8fb 0%, #f0faf8 50%, #f5f8fb 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 8s ease infinite;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   SMOOTH SCROLLING & TRANSITIONS
+   ───────────────────────────────────────────────────────────────── */
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   HOVER EFFECTS
+   ───────────────────────────────────────────────────────────────── */
+
+@keyframes underlineExpand {
+  from {
+    left: 0;
+    right: auto;
+    width: 0;
+  }
+  to {
+    left: 0;
+    right: auto;
+    width: 100%;
+  }
+}
+
+.link-underline {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #1a6fa3, #0e9e8e);
+  transition: width 0.3s ease;
+}
+
+.link-underline:hover::after {
+  width: 100%;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   RESPONSIVE ANIMATIONS
+   ───────────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .animate-float-slow,
+  .animate-float-medium,
+  .animate-float-fast {
+    animation: none;
+  }
+  
+  .card-product:hover {
+    animation: none;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   SCROLL REVEAL
+   ───────────────────────────────────────────────────────────────── */
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.scroll-reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}

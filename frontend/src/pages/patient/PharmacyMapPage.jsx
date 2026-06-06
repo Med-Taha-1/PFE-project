@@ -1,0 +1,216 @@
+import { useEffect, useState, useRef } from "react";
+import { pharmacyAPI } from "../../api/pharmacy.api";
+import PharmacyMap from "../../components/map/PharmacyMap";
+import PharmacyCard from "../../components/pharmacy/PharmacyCard";
+import LoadingSpinner from "../../components/common/LoadingSpinner";
+import ChatbotWidget from "../../components/chatbot/ChatbotWidget";
+import { useGeolocation } from "../../hooks/useGeolocation";
+
+export default function PharmacyMapPage() {
+  const [pharmacies, setPharmacies] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState("");
+  const [suggestions, setSuggestions] = useState([]);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const [selected, setSelected] = useState(null);
+  const { location } = useGeolocation();
+  const suggTimeout = useRef(null);
+  const searchRef = useRef(null);
+
+  useEffect(() => {
+    pharmacyAPI.getAll()
+      .then(({ data }) => { const r = data?.pharmacies ?? data?.data ?? data; setPharmacies(Array.isArray(r) ? r : []); })
+      .catch(() => setPharmacies([]))
+      .finally(() => setLoading(false));
+  }, []);
+
+  // Close suggestions when clicking outside
+  useEffect(() => {
+    const handle = (e) => { if (!searchRef.current?.contains(e.target)) setShowSuggestions(false); };
+    document.addEventListener("mousedown", handle);
+    return () => document.removeEventListener("mousedown", handle);
+  }, []);
+
+  // Debounced autocomplete
+  const handleSearchChange = (e) => {
+    const val = e.target.value;
+    setSearch(val);
+    setSelected(null);
+    clearTimeout(suggTimeout.current);
+    if (val.length < 2) { setSuggestions([]); setShowSuggestions(false); return; }
+    suggTimeout.current = setTimeout(async () => {
+      try {
+        const res = await pharmacyAPI.search(val);
+        setSuggestions(res.data?.data || []);
+        setShowSuggestions(true);
+      } catch {
+        setSuggestions([]);
+      }
+    }, 250);
+  };
+
+  const handleSelect = (pharm) => {
+    setSearch(pharm.name);
+    setSelected(pharm);
+    setShowSuggestions(false);
+  };
+
+  const filtered = selected
+    ? [selected]
+    : pharmacies.filter(p =>
+        p.name.toLowerCase().includes(search.toLowerCase()) ||
+        p.address.toLowerCase().includes(search.toLowerCase())
+      );
+
+  const mapCenter = selected
+    ? [selected.location.coordinates[1], selected.location.coordinates[0]]
+    : location
+    ? [location.lat, location.lng]
+    : [36.8065, 10.1815];
+
+  return (
+    <div className="flex-1 w-full min-h-screen relative overflow-hidden" style={{
+      background: "linear-gradient(135deg, #f5f8fb 0%, #f0faf8 50%, #fafbfc 100%)"
+    }}>
+      
+      {/* Floating background elements */}
+      <div className="absolute top-10 left-10 w-64 h-64 rounded-full opacity-10 blur-3xl drift-left" style={{ background: "linear-gradient(135deg, #1a6fa3, #0e9e8e)" }} />
+      <div className="absolute bottom-20 right-10 w-80 h-80 rounded-full opacity-10 blur-3xl drift-right" style={{ background: "linear-gradient(135deg, #0e9e8e, #1a6fa3)" }} />
+
+      <div className="relative z-10 px-4 py-8 max-w-7xl mx-auto w-full">
+        
+        {/* Header with modern design */}
+        <div className="mb-10 animate-slide-in-down">
+          <div className="flex items-center gap-3 mb-3">
+            <div className="px-4 py-1.5 rounded-full text-xs font-bold tracking-wider" style={{ 
+              background: "linear-gradient(135deg, #e8f4f8 0%, #f0faf8 100%)",
+              color: "#0e6f5c"
+            }}>
+              🏥 TROUVEZ UNE PHARMACIE
+            </div>
+            <div className="h-0.5 flex-1" style={{ background: "linear-gradient(90deg, rgba(26, 111, 163, 0.2), transparent)" }} />
+          </div>
+          
+          <h1 className="text-4xl md:text-5xl font-bold mb-3 text-gray-900" style={{
+            background: "linear-gradient(135deg, #1a6fa3 0%, #0e9e8e 100%)",
+            WebkitBackgroundClip: "text",
+            WebkitTextFillColor: "transparent",
+            backgroundClip: "text"
+          }}>
+            Pharmacies près de vous
+          </h1>
+          
+          <p className="text-gray-600 text-lg flex items-center gap-2">
+            <span>Disponibles 24/7 • Livraison rapide</span>
+            <span className="inline-block animate-float-slow">💊</span>
+          </p>
+        </div>
+
+        {/* Search Bar with enhanced design */}
+        <div className="mb-8 relative max-w-2xl" ref={searchRef}>
+          <div className="relative group">
+            <div className="absolute inset-0 bg-gradient-primary rounded-2xl blur opacity-30 group-hover:opacity-40 transition" />
+            <div className="relative flex items-center bg-white rounded-2xl px-5 py-4 gap-3 border-2 border-gray-100 hover:border-gray-200 transition-all duration-300">
+              <svg className="w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <input
+                className="flex-1 text-base text-gray-700 placeholder-gray-400 bg-transparent outline-none"
+                placeholder="Rechercher une pharmacie..."
+                value={search}
+                onChange={handleSearchChange}
+                onFocus={() => suggestions.length > 0 && setShowSuggestions(true)}
+              />
+              {search && (
+                <button 
+                  onClick={() => { setSearch(""); setSelected(null); setSuggestions([]); setShowSuggestions(false); }} 
+                  className="text-gray-400 hover:text-red-500 transition text-lg"
+                >
+                  ✕
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Suggestions dropdown with animation */}
+          {showSuggestions && suggestions.length > 0 && (
+            <div className="absolute z-50 w-full mt-3 bg-white rounded-2xl border-2 border-gray-100 shadow-2xl overflow-hidden animate-slide-in-up">
+              {suggestions.map((p, idx) => (
+                <button
+                  key={p._id}
+                  className="w-full text-left px-5 py-4 hover:bg-gradient-light transition flex items-start gap-3 border-b border-gray-50 last:border-0 stagger-item"
+                  onClick={() => handleSelect(p)}
+                  style={{ animationDelay: `${idx * 0.05}s` }}
+                >
+                  <span className="text-green-500 text-xl mt-0.5">📍</span>
+                  <div className="flex-1">
+                    <p className="text-sm font-bold text-gray-900">{p.name}</p>
+                    <p className="text-xs text-gray-500 mt-1">{p.address}</p>
+                    <span className={`text-xs font-semibold mt-1.5 inline-block px-2 py-0.5 rounded-full ${p.isActive ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+                      {p.isActive ? '✓ Ouverte' : '✗ Fermée'}
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Main content layout */}
+        <div className="grid lg:grid-cols-3 gap-6 animate-slide-in-up" style={{ animationDelay: "0.2s" }}>
+          {/* Map section */}
+          <div className="lg:col-span-2">
+            <div 
+              className="rounded-3xl overflow-hidden border-2 border-gray-100 shadow-2xl group relative hover:shadow-3xl transition-all duration-500"
+              style={{ height: "560px" }}
+            >
+              <div className="absolute inset-0 bg-gradient-to-br from-white via-transparent to-gray-50 pointer-events-none z-10" />
+              {loading ? (
+                <div className="h-full flex items-center justify-center">
+                  <LoadingSpinner />
+                </div>
+              ) : (
+                <PharmacyMap pharmacies={filtered} center={mapCenter} zoom={selected ? 15 : 13} />
+              )}
+            </div>
+          </div>
+
+          {/* Pharmacy List */}
+          <div className="space-y-4 max-h-[560px] overflow-y-auto pr-2">
+            <div className="flex items-center gap-2 px-2 mb-4">
+              <div className="w-1 h-5 bg-gradient-primary rounded" />
+              <h2 className="font-bold text-gray-900">
+                {selected ? "Détails sélectionnés" : "Pharmacies disponibles"}
+              </h2>
+              <span className="ml-auto text-sm font-semibold text-gray-500">
+                {filtered.length}
+              </span>
+            </div>
+
+            {loading ? (
+              <LoadingSpinner />
+            ) : filtered.length === 0 ? (
+              <div className="text-center py-16 text-gray-400">
+                <div className="text-6xl mb-4 animate-float-medium">🗺️</div>
+                <p className="text-sm font-medium">Aucune pharmacie trouvée</p>
+              </div>
+            ) : (
+              filtered.map((p, idx) => (
+                <div 
+                  key={p._id} 
+                  className="stagger-item"
+                  style={{ animationDelay: `${idx * 0.1}s` }}
+                >
+                  <PharmacyCard pharmacy={p} />
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+      </div>
+
+      <ChatbotWidget />
+    </div>
+  );
+}
+

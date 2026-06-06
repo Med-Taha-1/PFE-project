@@ -1,0 +1,8 @@
+{
+  "appId": "com.example.app",
+  "appName": "pharmaConnect",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "http"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($env:JAVA_HOME = \"C:\\\\Program Files\\\\Android\\\\Android Studio\\\\jbr\"; $env:PATH = \"$env:JAVA_HOME\\\\bin;$env:PATH\"; cd \"C:\\\\Users\\\\tahap\\\\OneDrive\\\\Desktop\\\\fiinall-main\\\\frontend\\\\android\"; .\\\\gradlew --stop 2>&1; .\\\\gradlew assembleDebug 2>&1 | Select-Object -Last 15)",
+      "Bash(Get-ChildItem \"C:\\\\Program Files\\\\Eclipse Adoptium\\\\\" -ErrorAction SilentlyContinue; Get-ChildItem \"C:\\\\Program Files\\\\Java\\\\\" -ErrorAction SilentlyContinue)",
+      "Bash(Get-ChildItem \"C:\\\\Program Files\\\\Microsoft\\\\\" -Filter \"*jdk*\" -ErrorAction SilentlyContinue)",
+      "PowerShell(java -version 2>&1)",
+      "PowerShell(Get-Command java | Select-Object -ExpandProperty Source; [System.Environment]::GetEnvironmentVariable\\(\"JAVA_HOME\", \"Machine\"\\); [System.Environment]::GetEnvironmentVariable\\(\"JAVA_HOME\", \"User\"\\))",
+      "PowerShell(Get-ChildItem \"C:\\\\Program Files\\\\Android\\\\\" -ErrorAction SilentlyContinue; Get-ChildItem \"$env:LOCALAPPDATA\\\\Android\\\\\" -ErrorAction SilentlyContinue)",
+      "PowerShell($jbrJava = \"C:\\\\Program Files\\\\Android\\\\Android Studio\\\\jbr\\\\bin\\\\java.exe\"; if \\(Test-Path $jbrJava\\) { & $jbrJava -version 2>&1 })",
+      "PowerShell($content = Get-Content \"c:\\\\Users\\\\tahap\\\\OneDrive\\\\Desktop\\\\fiinall-main\\\\frontend\\\\android\\\\app\\\\src\\\\main\\\\assets\\\\public\\\\assets\\\\index-D4oGO16m.js\" -Raw; $matches = [regex]::Matches\\($content, '\\(https?://[^\\\\s\"''`,;\\)]+\\)'\\); $matches | ForEach-Object { $_.Value } | Sort-Object -Unique)",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://192.168.1.250:3000/api/health\" -TimeoutSec 5 -UseBasicParsing; $r.StatusCode; $r.Content } catch { \"ERROR: $_\" })"
+    ]
+  }
+}
